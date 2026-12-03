@@ -1,8 +1,7 @@
 /*
  * src/screens/SplashScreen.jsx
- * Splash screen for nocapdeals.
- * Renders the full-bleed background image and a centered vertical stack
- * containing the brand logo, drop-shadow SVG, gradient title, and tagline.
+ * Full-viewport responsive splash screen for nocapdeals.
+ * Uses background.png on mobile (< 768px) and CSS radial gradients on larger screens.
  */
 
 import backgroundImg from '../assets/splash/background.png'
@@ -21,17 +20,19 @@ function SplashScreen() {
       />
 
       <div className="splash-content">
-        <img
-          src={logoImg}
-          alt="NoCapDeals logo"
-          className="splash-logo"
-        />
-        <img
-          src={logoShadowSvg}
-          alt=""
-          className="splash-logo-shadow"
-          aria-hidden="true"
-        />
+        <div className="splash-logo-group">
+          <img
+            src={logoImg}
+            alt="NoCapDeals logo"
+            className="splash-logo"
+          />
+          <img
+            src={logoShadowSvg}
+            alt=""
+            className="splash-logo-shadow"
+            aria-hidden="true"
+          />
+        </div>
         <h1 className="splash-title">NoCapDeals</h1>
         <p className="splash-tagline">DINE MORE. PAY LESS</p>
       </div>

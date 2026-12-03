@@ -1,14 +1,13 @@
 /*
  * src/components/AppShell.jsx
- * Responsive layout wrapper that adapts between mobile and desktop.
- * Accepts a `variant` prop:
- * - "card": centered mobile-sized card on >= 768px (splash, onboarding, login, OTP)
- * - "full": centered 1200px .container on >= 768px (home, deals, map, comparison)
+ * Fluid, mobile-first layout wrapper for nocapdeals screens.
+ * - Default (no variant): full-bleed 100% width and 100dvh (e.g. SplashScreen).
+ * - variant="full": applies .container at >= 768px (home, deals, map, comparison).
  */
 
 import './AppShell.css'
 
-function AppShell({ variant = 'full', children }) {
+function AppShell({ variant = 'fluid', children }) {
   const isFull = variant === 'full'
 
   return (

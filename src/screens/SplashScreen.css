@@ -1,35 +1,58 @@
 /*
  * src/screens/SplashScreen.css
- * Styles for the SplashScreen:
- * - Full-bleed background image using object-fit: cover.
- * - Flex/relative layout (no absolute pixel positioning for text) that
- *   centers the logo, shadow, title, and tagline slightly above center.
- * - 0.8s fade-in + upward translate animation on initial load.
+ * Responsive styles for SplashScreen across phone, tablet, laptop, and large monitors.
+ *
+ * Breakpoints & scaling:
+ * - Base (< 768px, mobile): renders background.png with object-fit: cover.
+ * - >= 768px (tablet/desktop/large monitor): hides background.png to avoid stretching
+ *   and switches to a #F8F8F4 base with 3 soft radial-gradient glows.
+ * - Fluid typography & spacing: clamp() with vw/vh keeps everything centered and
+ *   prevents overflow even on short landscape windows.
+ * - Accessibility: honors prefers-reduced-motion to disable the entrance animation.
  */
 
+/* All screen sizes: full-viewport flex container with no scroll */
 .splash-screen {
   position: relative;
   flex: 1;
   width: 100%;
-  min-height: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 24px 0;
+  padding: clamp(12px, 3vh, 32px) clamp(16px, 4vw, 32px);
 }
 
+/* Mobile (< 768px): full-bleed background image */
 .splash-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   z-index: 0;
   pointer-events: none;
 }
 
+/* Tablet, Laptop & Large Monitors (>= 768px): CSS radial-gradient atmosphere instead of stretched image */
+@media (min-width: 768px) {
+  .splash-bg {
+    display: none;
+  }
+
+  .splash-screen {
+    background-color: #F8F8F4;
+    background-image:
+      radial-gradient(circle at 12% 15%, rgba(24, 170, 170, 0.18) 0%, transparent 55%),
+      radial-gradient(circle at 88% 12%, rgba(247, 196, 0, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 85% 88%, rgba(139, 204, 85, 0.15) 0%, transparent 55%);
+  }
+}
+
+/* Centered content stack with 0.8s entrance fade-in */
 .splash-content {
   position: relative;
   z-index: 1;
@@ -38,32 +61,37 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  /* Shift the block slightly above true vertical center */
-  margin-bottom: 48px;
   animation: splashFadeIn 0.8s ease-out forwards;
 }
 
+/* Logo group: sized fluidly by both viewport width (vw) and height (vh) */
+.splash-logo-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(200px, min(60vw, 42vh), 420px);
+}
+
 .splash-logo {
-  width: 348px;
-  max-width: 85%;
+  width: 100%;
   height: auto;
-  aspect-ratio: 348 / 308;
-  object-fit: contain;
   display: block;
 }
 
+/* Shadow is always 38% of the logo's current fluid width */
 .splash-logo-shadow {
-  width: 132px;
+  width: 38%;
   height: auto;
   display: block;
-  margin-top: 4px;
+  margin-top: clamp(2px, 0.6vh, 6px);
 }
 
+/* Fluid display title: scales smoothly from 36px (2.25rem) on phone to 64px (4rem) on desktop */
 .splash-title {
-  margin-top: 20px;
+  margin-top: clamp(8px, 2.5vh, 24px);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 45px;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
   line-height: 1.1;
   background: var(--brand-gradient);
   -webkit-background-clip: text;
@@ -72,12 +100,13 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Fluid tagline: 6px below the title */
 .splash-tagline {
   margin-top: 6px;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 4.5px;
+  font-size: clamp(0.625rem, 0.55rem + 0.3vw, 0.875rem);
+  letter-spacing: 0.45em;
   color: var(--text-muted);
 }
 
@@ -89,5 +118,12 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Accessibility: disable motion for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .splash-content {
+    animation: none;
   }
 }
