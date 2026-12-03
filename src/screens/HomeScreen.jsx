@@ -2,7 +2,7 @@
  * src/screens/HomeScreen.jsx
  * Initial placeholder screen for nocapdeals.
  * Demonstrates Poppins 700 headings, Manrope 700 body text, and brand CSS tokens
- * inside the PhoneFrame container.
+ * inside the AppShell container.
  */
 
 import './HomeScreen.css'

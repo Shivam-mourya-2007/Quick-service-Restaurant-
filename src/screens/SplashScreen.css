@@ -1,0 +1,93 @@
+/*
+ * src/screens/SplashScreen.css
+ * Styles for the SplashScreen:
+ * - Full-bleed background image using object-fit: cover.
+ * - Flex/relative layout (no absolute pixel positioning for text) that
+ *   centers the logo, shadow, title, and tagline slightly above center.
+ * - 0.8s fade-in + upward translate animation on initial load.
+ */
+
+.splash-screen {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px 0;
+}
+
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* Shift the block slightly above true vertical center */
+  margin-bottom: 48px;
+  animation: splashFadeIn 0.8s ease-out forwards;
+}
+
+.splash-logo {
+  width: 348px;
+  max-width: 85%;
+  height: auto;
+  aspect-ratio: 348 / 308;
+  object-fit: contain;
+  display: block;
+}
+
+.splash-logo-shadow {
+  width: 132px;
+  height: auto;
+  display: block;
+  margin-top: 4px;
+}
+
+.splash-title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 45px;
+  line-height: 1.1;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.splash-tagline {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 4.5px;
+  color: var(--text-muted);
+}
+
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
