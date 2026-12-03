@@ -1,18 +1,17 @@
 /*
  * src/App.jsx
  * Root application component.
- * Wraps the active screen(s) inside PhoneFrame so every screen inherits
- * the responsive 412x917 mobile shell on desktop and 100dvh on mobile.
+ * Renders the active screen inside the fluid AppShell wrapper.
  */
 
-import PhoneFrame from './components/PhoneFrame'
-import HomeScreen from './screens/HomeScreen'
+import AppShell from './components/AppShell'
+import SplashScreen from './screens/SplashScreen'
 
 function App() {
   return (
-    <PhoneFrame>
-      <HomeScreen />
-    </PhoneFrame>
+    <AppShell>
+      <SplashScreen />
+    </AppShell>
   )
 }
 
