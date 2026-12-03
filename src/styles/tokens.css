@@ -1,0 +1,24 @@
+/*
+ * src/styles/tokens.css
+ * Design tokens (CSS custom properties) for nocapdeals.
+ * Centralizes brand colors, gradients, typography, and layout sizing
+ * so every component and screen stays visually consistent.
+ */
+
+:root {
+  /* Brand palette */
+  --teal: #18AAAA;
+  --green: #8BCC55;
+  --yellow: #F7C400;
+  --text-muted: #6E6E6E;
+
+  /* Brand signature gradient */
+  --brand-gradient: linear-gradient(89.22deg, #18AAAA 17.9%, #8BCC55 66.4%, #F7C400 99.8%);
+
+  /* Typography */
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+
+  /* Layout */
+  --app-width: 412px;
+}

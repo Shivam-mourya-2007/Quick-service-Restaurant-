@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+  index.html
+  The single HTML entry point for the Vite + React app.
+  Loads Google Fonts (Poppins 700 for display headings, Manrope 700 for body/UI)
+  and mounts the React app into <div id="root">.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nocapdeals</title>
+
+    <!-- Preconnect to Google Fonts for faster font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load Poppins (700) and Manrope (400, 500, 600, 700) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- React renders the entire application inside this root element -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
